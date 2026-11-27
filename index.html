@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🚀 數位教具冒險闖關島</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+
+    :root {
+      --bg-sky: #e0f2fe;
+      --primary: #ff6b6b;
+      --secondary: #4ecdc4;
+      --accent: #ffe66d;
+      --dark: #2d3436;
+      --card-shadow: 0 8px 0 rgba(0,0,0,0.12);
+    }
+
+    * { box-sizing: border-box; font-family: 'Noto Sans TC', sans-serif; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #bae6fd 0%, #f0f9ff 100%);
+      min-height: 100vh;
+      color: var(--dark);
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: #ffffff;
+      padding: 16px 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 4px solid #7dd3fc;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .btn-upload {
+      background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #c92a2a;
+      transition: transform 0.1s, box-shadow 0.1s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-upload:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #c92a2a;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .stage-title {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #0369a1;
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 0px #ffffff;
+    }
+
+    .stage-subtitle {
+      text-align: center;
+      color: #475569;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .island-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .island-card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      border: 4px solid transparent;
+      box-shadow: var(--card-shadow);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .island-card:hover {
+      transform: translateY(-8px) scale(1.03);
+    }
+
+    .island-icon {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      display: block;
+      filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1));
+    }
+
+    .island-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .island-count {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    #view-list { display: none; }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: white;
+      padding: 18px 24px;
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 24px;
+    }
+
+    .btn-back {
+      background: #38bdf8;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0284c7;
+    }
+
+    .btn-back:active { transform: translateY(3px); box-shadow: 0 1px 0 #0284c7; }
+
+    .filter-bar select {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+
+    .quest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .quest-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+      border-top: 8px solid #38bdf8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .quest-card:hover { transform: translateY(-4px); }
+
+    .quest-badges {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-grade { background: #fef08a; color: #854d0e; }
+    .badge-uploader { background: #e0e7ff; color: #3730a3; }
+
+    .quest-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #1e293b;
+      margin: 0 0 8px 0;
+    }
+
+    .quest-desc {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-bottom: 18px;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .btn-play {
+      display: block;
+      text-align: center;
+      background: #10b981;
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 0 #059669;
+      transition: background 0.2s;
+    }
+
+    .btn-play:hover { background: #059669; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background: white;
+      width: 100%;
+      max-width: 780px;
+      border-radius: 24px;
+      padding: 24px 28px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      animation: popIn 0.25s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 { margin: 0; color: #0284c7; font-size: 1.35rem; }
+
+    .btn-close {
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .form-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 680px) {
+      .form-two-col {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 0.92rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.96rem;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0369a1;
+      margin-top: 4px;
+    }
+
+    .btn-submit:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
+
+    .loader {
+      text-align: center;
+      padding: 40px;
+      font-weight: 700;
+      color: #0284c7;
+      font-size: 1.2rem;
+    }
+
+    .header-right { display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:flex-end; }
+    .user-chip { display:flex; align-items:center; gap:8px; background:#f1f5f9; padding:6px 12px; border-radius:50px; font-weight:700; font-size:.9rem; color:#334155; }
+    .user-chip img { width:26px; height:26px; border-radius:50%; }
+    .role-tag { background:#fde68a; color:#92400e; padding:2px 8px; border-radius:8px; font-size:.75rem; }
+    .btn-small { background:#e2e8f0; color:#334155; border:none; padding:7px 12px; border-radius:10px; font-weight:700; cursor:pointer; font-size:.85rem; }
+    .btn-small:hover { background:#cbd5e1; }
+    .card-actions { display:flex; gap:8px; margin-bottom:12px; }
+    .btn-edit { background:#dbeafe; color:#1d4ed8; }
+    .btn-del { background:#fee2e2; color:#b91c1c; }
+    .config-warn { background:#fef2f2; color:#b91c1c; padding:16px; border-radius:16px; font-weight:700; margin:20px 0; display:none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="goHome()">🚀 數位教具冒險闖關島</div>
+  <div class="header-right">
+    <div id="user-area"></div>
+    <button class="btn-upload" onclick="openUploadModal()">➕ 上傳闖關網址</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="config-warn" class="config-warn">⚠️ 尚未設定 Firebase，請依說明把 firebaseConfig 填入程式碼最上方。</div>
+  <div id="view-home">
+    <h1 class="stage-title">選擇你的學習冒險島嶼！</h1>
+    <p class="stage-subtitle">點擊下方任一學習領域，進入挑戰好玩的數位教具關卡 ✨（瀏覽不需登入）</p>
+    <div id="loading-indicator" class="loader">🔄 正在載入最新關卡地圖...</div>
+    <div class="island-grid" id="island-grid"></div>
+  </div>
+
+  <div id="view-list">
+    <div class="list-header">
+      <button class="btn-back" onclick="goHome()">⬅️ 返回領域地圖</button>
+      <h2 id="current-subject-title" style="margin:0; font-size:1.5rem;">領域名稱</h2>
+      <div class="filter-bar">
+        <select id="grade-filter" onchange="renderQuestList()">
+          <option value="ALL">全部年級</option>
+          <option value="一年級">一年級</option>
+          <option value="二年級">二年級</option>
+          <option value="三年級">三年級</option>
+          <option value="四年級">四年級</option>
+          <option value="五年級">五年級</option>
+          <option value="六年級">六年級</option>
+          <option value="全校適用">全校適用</option>
+        </select>
+      </div>
+    </div>
+    <div class="quest-grid" id="quest-grid"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="upload-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modal-title">🌟 新增闖關數位教具</h2>
+      <button class="btn-close" onclick="closeModal()">✕</button>
+    </div>
+    <form id="upload-form" onsubmit="handleSubmit(event)">
+      <input type="hidden" id="f-id">
+      <div class="form-two-col">
+        <div>
+          <div class="form-group">
+            <label>網站名稱 *</label>
+            <input type="text" id="f-name" maxlength="100" placeholder="例如：四年級月亮盈虧模擬器" required>
+          </div>
+          <div class="form-group">
+            <label>網址 (URL) *</label>
+            <input type="url" id="f-url" maxlength="500" placeholder="https://..." required>
+          </div>
+          <div class="form-group" style="display:flex; gap:10px; margin-bottom:0;">
+            <div style="flex:1;">
+              <label>學習領域 *</label>
+              <select id="f-subject" required></select>
+            </div>
+            <div style="flex:1;">
+              <label>年級 *</label>
+              <select id="f-grade" required>
+                <option value="一年級">一年級</option>
+                <option value="二年級">二年級</option>
+                <option value="三年級">三年級</option>
+                <option value="四年級" selected>四年級</option>
+                <option value="五年級">五年級</option>
+                <option value="六年級">六年級</option>
+                <option value="全校適用">全校適用</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+          <div>
+            <div class="form-group">
+              <label>上傳者顯示名稱 *</label>
+              <input type="text" id="f-uploader" maxlength="40" placeholder="請輸入老師姓名" required>
+            </div>
+            <div class="form-group">
+              <label>說明：（選填）</label>
+              <textarea id="f-desc" rows="3" maxlength="500" placeholder="簡單介紹這個教具怎麼玩、過關條件是什麼..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn-submit" id="btn-submit">🚀 送出並建立關卡</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  /* ========= ① 填入你的 Firebase 設定 ========= */
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT",
+    appId: "YOUR_APP_ID"
+  };
+  /* ========= ② 管理者 Google 帳號（需與 Firestore 規則一致） ========= */
+  const ADMIN_EMAIL = "jengnanok@gmail.com";
+
+  const SUBJECTS = [
+    { name: "國語", icon: "📖", color: "#f43f5e" },
+    { name: "英語", icon: "🔤", color: "#8b5cf6" },
+    { name: "數學", icon: "🔢", color: "#3b82f6" },
+    { name: "自然", icon: "🔬", color: "#10b981" },
+    { name: "社會", icon: "🌍", color: "#f59e0b" },
+    { name: "美術", icon: "🎨", color: "#ec4899" },
+    { name: "音樂", icon: "🎵", color: "#06b6d4" },
+    { name: "體育", icon: "⚽", color: "#ef4444" },
+    { name: "健康", icon: "🍎", color: "#84cc16" },
+    { name: "綜合活動", icon: "🏕️", color: "#f97316" },
+    { name: "其他", icon: "✨", color: "#64748b" }
+  ];
+
+  let allQuests = [];
+  let currentSubject = "";
+  let currentUser = null;
+  let auth, db;
+
+  const configured = !firebaseConfig.apiKey.startsWith("YOUR_");
+  if (configured) {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+  } else {
+    document.getElementById("config-warn").style.display = "block";
+    document.getElementById("loading-indicator").style.display = "none";
+  }
+
+  const isAdmin = () => !!currentUser && currentUser.email === ADMIN_EMAIL;
+  const canEdit = (q) => !!currentUser && (isAdmin() || q.uid === currentUser.uid);
+
+  /* ---------- 初始化 ---------- */
+  populateSubjectSelect();
+  renderIslands();
+
+  if (configured) {
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      renderUserArea();
+      refreshViews();
+    });
+
+    onSnapshot(collection(db, "quests"), (snap) => {
+      allQuests = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+      document.getElementById("loading-indicator").style.display = "none";
+      refreshViews();
+    }, (err) => {
+      console.error(err);
+      document.getElementById("loading-indicator").textContent = "❌ 讀取失敗，請檢查 Firestore 規則與設定。";
+    });
+  }
+
+  function refreshViews() {
+    renderIslands();
+    if (currentSubject) renderQuestList();
+  }
+
+  /* ---------- 登入 / 登出 ---------- */
+  async function login() {
+    try {
+      await signInWithPopup(auth, new GoogleAuthProvider());
+      return true;
+    } catch (e) {
+      if (e.code !== "auth/popup-closed-by-user") alert("登入失敗：" + e.message);
+      return false;
+    }
+  }
+  function logout() { signOut(auth); }
+
+  function renderUserArea() {
+    const area = document.getElementById("user-area");
+    if (!currentUser) {
+      area.innerHTML = `<button class="btn-small" id="btn-login">🔐 Google 登入</button>`;
+      document.getElementById("btn-login").onclick = login;
+      return;
+    }
+    area.innerHTML = `
+      <div class="user-chip">
+        ${currentUser.photoURL ? `<img src="${escapeHTML(currentUser.photoURL)}" alt="">` : ""}
+        <span>${escapeHTML(currentUser.displayName || currentUser.email)}</span>
+        ${isAdmin() ? '<span class="role-tag">管理者</span>' : ""}
+        <button class="btn-small" id="btn-logout">登出</button>
+      </div>`;
+    document.getElementById("btn-logout").onclick = logout;
+  }
+
+  /* ---------- 畫面 ---------- */
+  function populateSubjectSelect() {
+    const select = document.getElementById("f-subject");
+    SUBJECTS.forEach(sub => {
+      const opt = document.createElement("option");
+      opt.value = sub.name;
+      opt.textContent = `${sub.icon} ${sub.name}`;
+      select.appendChild(opt);
+    });
+  }
+
+  function renderIslands() {
+    const grid = document.getElementById("island-grid");
+    grid.innerHTML = "";
+    SUBJECTS.forEach(sub => {
+      const count = allQuests.filter(q => q.subject === sub.name).length;
+      const card = document.createElement("div");
+      card.className = "island-card";
+      card.style.borderColor = sub.color;
+      card.onclick = () => openSubject(sub.name);
+      card.innerHTML = `
+        <span class="island-icon">${sub.icon}</span>
+        <div class="island-name" style="color:${sub.color}">${sub.name}</div>
+        <div class="island-count">🎯 ${count} 個闖關任務</div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function openSubject(subjectName) {
+    currentSubject = subjectName;
+    const subObj = SUBJECTS.find(s => s.name === subjectName);
+    document.getElementById("current-subject-title").innerHTML =
+      `${subObj.icon} <span style="color:${subObj.color}">${subjectName}</span> 闖關任務清單`;
+    document.getElementById("grade-filter").value = "ALL";
+    document.getElementById("view-home").style.display = "none";
+    document.getElementById("view-list").style.display = "block";
+    renderQuestList();
+  }
+
+  function goHome() {
+    currentSubject = "";
+    document.getElementById("view-list").style.display = "none";
+    document.getElementById("view-home").style.display = "block";
+    renderIslands();
+  }
+
+  function renderQuestList() {
+    const grid = document.getElementById("quest-grid");
+    const gradeFilter = document.getElementById("grade-filter").value;
+    const subObj = SUBJECTS.find(s => s.name === currentSubject);
+
+    let filtered = allQuests.filter(q => q.subject === currentSubject);
+    if (gradeFilter !== "ALL") filtered = filtered.filter(q => q.grade === gradeFilter);
+
+    grid.innerHTML = "";
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column:1/-1; text-align:center; background:white; padding:40px; border-radius:20px;">
+          <div style="font-size:3rem; margin-bottom:10px;">🏝️</div>
+          <h3 style="margin:0 0 8px 0; color:#475569;">這座島嶼目前還沒有關卡喔！</h3>
+          <p style="color:#94a3b8;">登入 Google 後點擊右上角「上傳闖關網址」，成為第一個建立關卡的冒險家吧！</p>
+        </div>`;
+      return;
+    }
+
+    filtered.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "quest-card";
+      card.style.borderTopColor = subObj.color;
+      const safeUrl = /^https?:\/\//i.test(item.url) ? item.url : "#";
+      card.innerHTML = `
+        <div>
+          <div class="quest-badges">
+            <span class="badge badge-grade">🎒 ${escapeHTML(item.grade)}</span>
+            <span class="badge badge-uploader">🧑‍🏫 ${escapeHTML(item.uploader || "熱心老師")}</span>
+          </div>
+          <h3 class="quest-title">${escapeHTML(item.name)}</h3>
+          <p class="quest-desc">${item.description ? escapeHTML(item.description) : "點擊下方按鈕開啟教具，開始你的學習挑戰！"}</p>
+        </div>
+        ${canEdit(item) ? `
+        <div class="card-actions">
+          <button class="btn-small btn-edit" data-act="edit">✏️ 修改</button>
+          <button class="btn-small btn-del" data-act="del">🗑️ 刪除</button>
+        </div>` : ""}
+        <a href="${escapeHTML(safeUrl)}" target="_blank" rel="noopener noreferrer" class="btn-play">🎮 開始闖關挑戰</a>`;
+      card.querySelector('[data-act="edit"]')?.addEventListener("click", () => openEditModal(item));
+      card.querySelector('[data-act="del"]')?.addEventListener("click", () => removeQuest(item));
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------- 上傳 / 修改 / 刪除 ---------- */
+  async function openUploadModal() {
+    if (!configured) return alert("尚未設定 Firebase。");
+    if (!currentUser) {
+      const ok = await login();
+      if (!ok) return;
+    }
+    document.getElementById("upload-form").reset();
+    document.getElementById("f-id").value = "";
+    document.getElementById("modal-title").textContent = "🌟 新增闖關數位教具";
+    document.getElementById("btn-submit").textContent = "🚀 送出並建立關卡";
+    document.getElementById("f-uploader").value = currentUser.displayName || "";
+    if (currentSubject) document.getElementById("f-subject").value = currentSubject;
+    document.getElementById("upload-modal").style.display = "flex";
+  }
+
+  function openEditModal(item) {
+    document.getElementById("f-id").value = item.id;
+    document.getElementById("f-name").value = item.name;
+    document.getElementById("f-url").value = item.url;
+    document.getElementById("f-subject").value = item.subject;
+    document.getElementById("f-grade").value = item.grade;
+    document.getElementById("f-uploader").value = item.uploader || "";
+    document.getElementById("f-desc").value = item.description || "";
+    document.getElementById("modal-title").textContent = "✏️ 修改闖關數位教具";
+    document.getElementById("btn-submit").textContent = "💾 儲存修改";
+    document.getElementById("upload-modal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("upload-modal").style.display = "none";
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (!currentUser) return alert("請先登入 Google 帳號。");
+    const btn = document.getElementById("btn-submit");
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "⏳ 處理中...";
+
+    const id = document.getElementById("f-id").value;
+    const fields = {
+      name: document.getElementById("f-name").value.trim(),
+      url: document.getElementById("f-url").value.trim(),
+      subject: document.getElementById("f-subject").value,
+      grade: document.getElementById("f-grade").value,
+      uploader: document.getElementById("f-uploader").value.trim(),
+      description: document.getElementById("f-desc").value.trim()
+    };
+
+    try {
+      if (id) {
+        await updateDoc(doc(db, "quests", id), { ...fields, updatedAt: serverTimestamp() });
+      } else {
+        await addDoc(collection(db, "quests"), {
+          ...fields,
+          uid: currentUser.uid,
+          uploaderEmail: currentUser.email,
+          createdAt: serverTimestamp()
+        });
+      }
+      closeModal();
+      openSubject(fields.subject);
+      alert(id ? "✅ 已儲存修改。" : "🎉 闖關網址上傳成功！");
+    } catch (err) {
+      console.error(err);
+      alert("❌ 操作失敗，可能沒有權限或網路異常。");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  }
+
+  async function removeQuest(item) {
+    if (!confirm(`確定要刪除「${item.name}」嗎？此動作無法復原。`)) return;
+    try {
+      await deleteDoc(doc(db, "quests", item.id));
+    } catch (err) {
+      console.error(err);
+      alert("❌ 刪除失敗，可能沒有權限。");
+    }
+  }
+
+  function escapeHTML(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // 讓 HTML 上的 onclick 可以呼叫
+  Object.assign(window, { goHome, openUploadModal, closeModal, handleSubmit, renderQuestList });
+</script>
+
+</body>
+</html>
